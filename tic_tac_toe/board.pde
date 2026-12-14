@@ -1,21 +1,21 @@
-int[] board = new int[CELL_COUNT];
+int[] board;
 boolean isGameOver = false;
 
 void keyPressed() {
+  // Stop ESC from closing the window so it counts as an incorrect key
+  if (key == ESC) {
+    key = 0;
+  }
 
-    if (key == ESC) {
-        key = 0;
-    }
-
-    if (isGameOver) {
-      println("The game has ended.");
-    } else if (key < '0' || key > '8') {
-      println("Incorrect key. Please press a key from 0 to 8.");
-    } else if (board[key - '0'] != EMPTY) {
-      println("That square is taken. Choose another one.");
-    } else {
-      playUserTurn(key - '0');
-    }
+  if (isGameOver) {
+    println("The game has ended.");
+  } else if (key < '0' || key > '8') {
+    println("You did not press a number between 0-8.");
+  } else if (board[key - '0'] != EMPTY) {
+    println("That square is taken. Choose another one.");
+  } else {
+    playUserTurn(key - '0');
+  }
 }
 
 void playUserTurn(int square) {
@@ -26,52 +26,21 @@ void playUserTurn(int square) {
     playComputerTurn();
 
     if (!isGameOver) {
-      println("The game is still in play.");
+      println("Game still in progress.");
     }
   }
 }
 
-// Win if possible, otherwise block the user, otherwise pick at random
+// The computer picks a random blank square
 void playComputerTurn() {
-  int square = findWinningSquare(COMPUTER);
-
-  if (square == NO_SQUARE) {
-    square = findWinningSquare(USER);
-  }
-
-  if (square == NO_SQUARE) {
-    square = findRandomSquare();
-  }
-
-  board[square] = COMPUTER;
-  checkGameOver();
-}
-
-// Returns a square that would let this player win right now
-int findWinningSquare(int player) {
-  for (int square = 0; square < CELL_COUNT; square++) {
-    if (board[square] == EMPTY) {
-      board[square] = player;
-      boolean isWinner = hasWon(player);
-      board[square] = EMPTY;
-
-      if (isWinner) {
-        return square;
-      }
-    }
-  }
-
-  return NO_SQUARE;
-}
-
-int findRandomSquare() {
   int square = int(random(CELL_COUNT));
 
   while (board[square] != EMPTY) {
     square = int(random(CELL_COUNT));
   }
 
-  return square;
+  board[square] = COMPUTER;
+  checkGameOver();
 }
 
 boolean hasWon(int player) {
@@ -98,11 +67,11 @@ boolean isBoardFull() {
 
 void checkGameOver() {
   if (hasWon(USER)) {
-    endGame("You won!");
+    endGame("The user won!");
   } else if (hasWon(COMPUTER)) {
     endGame("The computer won!");
   } else if (isBoardFull()) {
-    endGame("No one has won.");
+    endGame("Neither you nor the computer has won.");
   }
 }
 

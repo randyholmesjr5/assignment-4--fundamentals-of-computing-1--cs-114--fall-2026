@@ -1,6 +1,5 @@
 void drawBoard() {
   stroke(LINE_COLOR);
-  strokeWeight(LINE_WEIGHT);
 
   for (int i = 1; i < GRID_SIZE; i++) {
     int offset = i * CELL_SIZE;
@@ -20,4 +19,14 @@ void drawMarks() {
       drawO(x, y);
     }
   }
+}
+
+void drawX(int x, int y) {
+  line(x, y, x + CELL_SIZE, y + CELL_SIZE);
+  line(x + CELL_SIZE, y, x, y + CELL_SIZE);
+}
+
+void drawO(int x, int y) {
+  fill(CIRCLE_COLOR);
+  ellipse(x + CELL_SIZE / 2, y + CELL_SIZE / 2, CELL_SIZE, CELL_SIZE);
 }
